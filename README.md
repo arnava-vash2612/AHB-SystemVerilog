@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This repository contains a complete SystemVerilog Object-Oriented Verification environment for an AMBA AHB-Lite Master/Slave interconnect. The testbench transitions from traditional directed Verilog testing to a dynamic, layered class-based architecture, utilizing constrained randomization and self-checking mechanisms to ensure 100% protocol compliance and data integrity.
+This project contains a complete SystemVerilog Object-Oriented Verification environment for an AMBA AHB-Lite Master/Slave interconnect. The testbench transitions from traditional directed Verilog testing to a dynamic, layered class-based architecture, utilizing constrained randomization and self-checking mechanisms to ensure 100% protocol compliance and data integrity.
 
 ## Directory Structure
 
