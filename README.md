@@ -58,3 +58,4 @@ To manually verify that the AHB-Lite protocol is operating correctly, review the
 - Real-time verification does not require manual tracing of every data payload. Review the simulation console output.
 - The environment will print `[SCOREBOARD] READ PASS` for every successful memory verification.
 - Any protocol violation or data corruption will instantly trigger a `$error` log, indicating a mismatch between hardware output and perfect software ledger.
+![AHB Burst Waveform](docs/ahb_burst_waveform.png)
