@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHB-Lite SystemVerilog Verification</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+/* 1. THE SETUP - High-density professional dark theme */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #0b1120;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.slide-container {
+  background-color: #020617;
+  border: 1px solid #1e293b;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Outfit', sans-serif;
+  height: 720px;
+  width: 1280px;
+  padding: 40px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Design Accents */
+.slide-container::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 4px;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+}
+
+.slide-container::after {
+  content: 'AHB-Lite Verification | SystemVerilog OOP';
+  position: absolute;
+  bottom: 20px; right: 60px;
+  font-size: 12px;
+  color: #475569;
+  letter-spacing: 1px;
+}
+
+/* 2. TYPOGRAPHY - Compact & Legible */
+h1 {
+  font-size: 80px;
+  font-weight: 700;
+  background: linear-gradient(to right, #f8fafc, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+}
+
+.slide-title {
+  font-size: 44px;
+  font-weight: 700;
+  color: #38bdf8;
+  margin-bottom: 25px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.slide-title::after {
+  content: '';
+  flex-grow: 1;
+  height: 1px;
+  background: #1e293b;
+}
+
+h3 {
+  font-size: 24px;
+  color: #10b981;
+  margin-bottom: 8px;
+}
+
+p, li {
+  font-size: 19px;
+  line-height: 1.4;
+  color: #cbd5e1;
+}
+
+.subtitle {
+  font-size: 32px;
+  color: #64748b;
+  margin-top: 0;
+}
+
+/* 3. LAYOUT COMPONENTS */
+.content-area {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex-grow: 1;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+.card {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid #1e293b;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.analogy-box {
+  background: rgba(56, 189, 248, 0.08);
+  border-left: 4px solid #0ea5e9;
+  padding: 12px 16px;
+  margin-top: 15px;
+}
+
+.analogy-box b {
+  color: #38bdf8;
+  font-size: 14px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.code-block {
+  background: #000;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  color: #10b981;
+  font-family: 'Fira Code', monospace;
+  font-size: 15px;
+  padding: 15px;
+}
+
+/* Staff Tiles */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.staff-tile {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.staff-tile i {
+  font-size: 36px;
+  color: #38bdf8;
+  margin-bottom: 15px;
+}
+
+/* Screenshot Frame */
+.screenshot-frame {
+  flex-grow: 1;
+  background: #010409;
+  border: 2px dashed #30363d;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #484f58;
+  font-weight: 700;
+  font-size: 24px;
+}
+</style>
+</head>
+<body>
+
+<div class="slide-container" id="slide1">
+    <div style="height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <i class="fa-solid fa-microchip" style="font-size: 60px; color: #10b981; margin-bottom: 20px;"></i>
+        <h1>AHB-Lite Protocol</h1>
+        <p class="subtitle">SystemVerilog Object-Oriented Verification</p>
+        <div style="margin-top: 40px; height: 2px; width: 200px; background: #1e293b;"></div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide2">
+    <h2 class="slide-title">1. Infrastructure: The Interface</h2>
+    <div class="content-area">
+        <div class="grid-2">
+            <div>
+                <h3>Signal Bundling</h3>
+                <p>SV <code>interface</code> replaces static port wiring with a smart bundle, acting as the physical "cable" between hardware and software.</p>
+                <ul style="margin: 15px 0; list-style: inside;">
+                    <li><b>logic:</b> Eliminates wire/reg syntax conflicts.</li>
+                    <li><b>Portability:</b> Passed as a single object to components.</li>
+                </ul>
+                <div class="analogy-box">
+                    <b>Analogy: The Grill & Equipment</b>
+                    The physical equipment that everyone connects to.
+                </div>
+            </div>
+            <div class="code-block">
+interface ahb_if(input logic HCLK);
+  logic [31:0] HADDR;
+  logic        HWRITE;
+  logic [1:0]  HTRANS;
+  logic [31:0] HWDATA;
+  logic        HREADY;
+endinterface</div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide3">
+    <h2 class="slide-title">2. Modeling Data: Transactions</h2>
+    <div class="content-area">
+        <div class="grid-2">
+            <div class="code-block">
+class ahb_transaction;
+  rand bit [31:0] addr;
+  rand bit        is_write;
+  rand bit [31:0] data[4];
+
+  constraint c_align {
+    addr % 4 == 0;
+  }
+endclass</div>
+            <div>
+                <h3>Blueprint for Stimulus</h3>
+                <p>Transactions are software objects containing info but no physical timing. Marks the shift from directed to random verification.</p>
+                <ul style="margin: 10px 0; list-style: inside;">
+                    <li><b>rand:</b> Enables automated test generation.</li>
+                    <li><b>constraints:</b> Enforces AHB protocol rules.</li>
+                </ul>
+                <div class="analogy-box">
+                    <b>Analogy: Customer's Order</b>
+                    A paper ticket (Burger) with info but no physical heat.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide4">
+    <h2 class="slide-title">3. Stimulus Flow: Staff Roles</h2>
+    <div class="content-area">
+        <div class="staff-grid">
+            <div class="staff-tile">
+                <i class="fa-solid fa-user-tie"></i>
+                <h3>Generator</h3>
+                <p>The Waiter. Randomizes orders and puts them in mailboxes.</p>
+            </div>
+            <div class="staff-tile">
+                <i class="fa-solid fa-kitchen-set"></i>
+                <h3>Driver</h3>
+                <p>The Chef. Takes orders and wiggles hardware pins on the interface.</p>
+            </div>
+            <div class="staff-tile">
+                <i class="fa-solid fa-bell"></i>
+                <h3>Handshake</h3>
+                <p>The Service Bell. Syncs stimulus with hardware speed via events.</p>
+            </div>
+        </div>
+        <div class="card" style="text-align: center;">
+            <p><b>Workflow:</b> Waiter prints ticket &rarr; Outbox (Mailbox) &rarr; Chef cooks &rarr; Bell rings (drv_done).</p>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide5">
+    <h2 class="slide-title">4. Observation & Validation</h2>
+    <div class="content-area">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Monitor (Inspector)</h3>
+                <p>Passively watches signals. Repacks pin activity into software objects.</p>
+                <p style="margin-top: 10px; color: #38bdf8; font-weight: bold;">Pipeline logic: Captures Address at T1 and Data at T2.</p>
+            </div>
+            <div class="card">
+                <h3>Scoreboard (Manager)</h3>
+                <p>Checks reports against a <b>Reference Model</b> (Perfect Ledger).</p>
+                <p style="margin-top: 10px; color: #10b981; font-weight: bold;">Validation: Any data mismatch triggers Test Failure.</p>
+            </div>
+        </div>
+        <div class="analogy-box" style="text-align: center;">
+            <b>Analogy: Quality Control</b>
+            Verifying if the food served matches the original order ticket perfectly.
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide6">
+    <h2 class="slide-title">5. Simulation Evidence</h2>
+    <div class="content-area">
+        <div class="screenshot-frame">
+            <img src="SystemVerilog.png" alt="Simulation Waveform" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px;">
+        </div>
+        <div style="display: flex; justify-content: space-around; padding: 15px; background: rgba(30, 41, 59, 0.5); border-radius: 8px;">
+            <span style="color: #10b981; font-weight: bold;"><i class="fa-solid fa-check-circle"></i> SCOREBOARD: ALL PASS</span>
+            <span style="color: #38bdf8; font-weight: bold;"><i class="fa-solid fa-bolt"></i> PIPELINE: DELAY VERIFIED</span>
+        </div>
+    </div>
+</div>
+
+<div class="slide-container" id="slide7">
+    <h2 class="slide-title">6. Final System Architecture</h2>
+    <div class="content-area">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Environment & Test</h3>
+                <p><b>Env:</b> The building. Hires staff and builds the communication rails.</p>
+                <p style="margin-top: 10px;"><b>fork...join_any:</b> Launches parallel execution of all workers.</p>
+            </div>
+            <div class="card">
+                <h3>Top Bridge (Hardware)</h3>
+                <p>The plot of land connecting physical RTL to software classes.</p>
+                <div class="code-block">
+test = new(vif); // Bridge line
+test.run();      // Open doors
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <h2 style="color: #10b981; font-size: 56px;">Protocol Compliant</h2>
+            <p style="color: #64748b;">AMBA AHB-Lite Master/Slave System Verified</p>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Simulator generated files
+work/
+*.log
+*.jou
+*.pb
+*.wlf
+*.vstf
+
+# Waveform files (Only keep the one you specifically want to show)
+*.vcd
+*.fsdb
+
+# OS generated files
+.DS_Store
+Thumbs.db
