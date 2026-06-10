@@ -60,4 +60,4 @@ To manually verify that the AHB-Lite protocol is operating correctly, review the
 - Any protocol violation or data corruption will instantly trigger a `$error` log, indicating a mismatch between hardware output and perfect software ledger.
 
 
-![AHB Burst Waveform](docs/ahb_burst_waveform.png)
+![AHB Burst Waveform](docs/ahb_waveform.png)
